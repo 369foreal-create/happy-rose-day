@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Rose Day 🌹</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(to top, #ff9a9e, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: system-ui, sans-serif;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+}
+
+.rose-wrapper {
+    position: relative;
+    width: 120px;
+    height: 170px;
+    margin: auto;
+}
+
+.rose {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+    width: 100px;
+    height: 100px;
+    transition: transform 2s ease;
+}
+
+.rose.bloom {
+    transform: translateX(-50%) scale(1);
+}
+
+.petal {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background: #c70039;
+    border-radius: 50%;
+}
+
+.petal:nth-child(1) { top: 25px; left: 25px; }
+.petal:nth-child(2) { top: 0; left: 25px; }
+.petal:nth-child(3) { top: 25px; left: 0; }
+.petal:nth-child(4) { top: 25px; right: 0; }
+.petal:nth-child(5) { bottom: 0; left: 25px; }
+
+.stem {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 100px;
+    background: #1e7f2b;
+    border-radius: 10px;
+}
+
+.message {
+    margin-top: 24px;
+    font-size: 1.9rem;
+    color: #8b0033;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+}
+
+.message.show {
+    opacity: 1;
+}
+
+/* Falling petals */
+.petal-fall {
+    position: fixed;
+    top: -40px;
+    width: 20px;
+    height: 20px;
+    background: crimson;
+    border-radius: 50%;
+    opacity: 0.7;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+.tap {
+    margin-top: 14px;
+    font-size: 1rem;
+    color: #7a0030;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+    <div class="rose-wrapper" id="tapArea">
+        <div class="rose" id="rose">
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+        </div>
+        <div class="stem"></div>
+    </div>
+
+    <div class="tap">Tap the rose 🌹</div>
+
+    <div class="message" id="message">
+        Happy Rose Day,shifu❤️
+    </div>
+</div>
+
+<script>
+const rose = document.getElementById("rose");
+const message = document.getElementById("message");
+const tapArea = document.getElementById("tapArea");
+
+tapArea.addEventListener("click", () => {
+    rose.classList.add("bloom");
+    message.classList.add("show");
+    createPetals();
+});
+
+function createPetals() {
+    for (let i = 0; i < 15; i++) {
+        const petal = document.createElement("div");
+        petal.className = "petal-fall";
+        petal.style.left = Math.random() * 100 + "vw";
+        petal.style.animationDuration = 4 + Math.random() * 3 + "s";
+        document.body.appendChild(petal);
+
+        setTimeout(() => petal.remove(), 7000);
+    }
+}
+</script>
+</body>
+</html>
